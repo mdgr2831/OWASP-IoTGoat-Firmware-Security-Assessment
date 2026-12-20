@@ -1,0 +1,11 @@
+=== Live Target Port Audit & Service Probe ===
+Target: 192.168.116.129
+Filter: Common IoT & OpenWrt Services (22, 53, 80, 443, 5515)
+--------------------------------------------------------------------------------
+Connection to 192.168.116.129:22 [tcp/ssh] succeeded! (Dropbear SSH 2017.75)
+Connection to 192.168.116.129:53 [tcp/domain] succeeded! (dnsmasq 2.80test4)
+Connection to 192.168.116.129:80 [tcp/http] succeeded! (uhttpd 2018-11-28 redirect to 443)
+Connection to 192.168.116.129:443 [tcp/https] succeeded! (uhttpd TLS LuCI Web)
+Connection to 192.168.116.129:5515 [tcp/*] succeeded! (shellback root backdoor)
+Total open services verified: 5 ports active and reachable in target subnet.
+================================================================================

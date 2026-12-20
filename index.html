@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-en="IoTGoat Firmware Security Assessment" data-fa="ارزیابی امنیتی فریم‌ور IoTGoat">ارزیابی امنیتی فریم‌ور IoTGoat</title>
+
+  <!-- Local Vendor Libraries (Offline) -->
+  <link rel="stylesheet" href=".viewer/vendor/highlight/github-dark.min.css">
+  <script src=".viewer/vendor/highlight/highlight.min.js"></script>
+  <script src=".viewer/vendor/highlight/languages/x86asm.min.js"></script>
+  <script src=".viewer/vendor/highlight/languages/bash.min.js"></script>
+  <script src=".viewer/vendor/highlight/languages/c.min.js"></script>
+  <script src=".viewer/vendor/highlight/languages/python.min.js"></script>
+  <script src=".viewer/vendor/highlight/languages/powershell.min.js"></script>
+  <script src=".viewer/vendor/highlight/languages/lua.min.js"></script>
+  <script src=".viewer/vendor/highlight/languages/ini.min.js"></script>
+  <script src=".viewer/vendor/mermaid/mermaid.min.js"></script>
+  <link rel="stylesheet" href=".viewer/vendor/katex/katex.min.css">
+  <script src=".viewer/vendor/katex/katex.min.js"></script>
+
+  <!-- Local Persian Font (Offline) -->
+  <link rel="stylesheet" href=".viewer/vendor/fonts/vazirmatn.css">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href=".viewer/css/theme.css?v=12">
+  <link rel="stylesheet" href=".viewer/css/sidebar.css?v=18">
+  <link rel="stylesheet" href=".viewer/css/markdown.css?v=41">
+</head>
+
+<body class="locked">
+
+  <aside id="sidebar">
+    <div id="sb-head">
+      <button id="sb-head-toggle-btn" class="sb-head-toggle" onclick="toggleSidebarCollapse()" title="باز کردن نوار کناری" data-title-en="Expand Sidebar" data-title-fa="باز کردن نوار کناری">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <h2 data-en="IoTGoat Firmware Security Assessment" data-fa="ارزیابی امنیتی فریم‌ور IoTGoat">ارزیابی امنیتی فریم‌ور IoTGoat</h2>
+      <div id="lang-toggle-wrap">
+        <button id="lang-toggle-btn" onclick="toggleLang()" title="تغییر به انگلیسی (Switch to English)">EN</button>
+      </div>
+    </div>
+
+    <nav id="sb-body">
+      <!-- Introduction & Assessment Guide -->
+      <div class="sb-dashboard-item active" data-page="overview" onclick="nav(this)">
+        <svg class="sb-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+          fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="16" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <span data-en="Introduction &amp; Guide" data-fa="مقدمه و راهنمای ارزیابی">Introduction &amp; Guide</span>
+      </div>
+
+      <!-- Task Workspaces Accordion -->
+      <div class="sb-section-hdr">
+        <span class="sb-section-title" data-en="Task Workspaces" data-fa="فازهای ارزیابی فریم‌ور">Task Workspaces</span>
+        <button id="sb-collapse-all-btn" class="sb-hdr-btn" onclick="toggleAllGroups()" title="بستن همه بخش‌ها (Collapse All)" data-title-en="Collapse All Sections" data-title-fa="بستن همه بخش‌ها (Collapse All)">
+          <svg class="sb-hdr-btn-icon" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M1 2.5l.5-.5h13l.5.5v1l-.5.5h-13l-.5-.5v-1zm0 10l.5-.5h13l.5.5v1l-.5.5h-13l-.5-.5v-1zm3.854-3.646l.707.707L8 7.207l2.439 2.354.707-.707-2.793-2.793-.353-.146-.354.146-2.792 2.793z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Task A -->
+      <div class="sb-group collapsed" data-group="task-a">
+        <div class="sb-group-hdr" onclick="toggleGroup('task-a')">
+          <svg class="sb-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+            fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+            <rect x="9" y="9" width="6" height="6" />
+            <line x1="9" y1="1" x2="9" y2="4" />
+            <line x1="15" y1="1" x2="15" y2="4" />
+            <line x1="9" y1="20" x2="9" y2="23" />
+            <line x1="15" y1="20" x2="15" y2="23" />
+            <line x1="20" y1="9" x2="23" y2="9" />
+            <line x1="20" y1="14" x2="23" y2="14" />
+            <line x1="1" y1="9" x2="4" y2="9" />
+            <line x1="1" y1="14" x2="4" y2="14" />
+          </svg>
+          <span class="sb-group-title" data-en="Task A Firmware ID" data-fa="تسک A: شناسایی فریم‌ور">Task A Firmware ID</span>
+          <svg class="sb-chevron" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </div>
+        <div class="sb-submenu">
+          <div class="sb-subitem" data-page="task-a-def" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+            </svg>
+            <span data-en="Task Definition" data-fa="تعریف تسک">Task Definition</span>
+          </div>
+          <div class="sb-subitem" data-page="task-a" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span data-en="Findings Report" data-fa="گزارش فنی و یافته‌ها">Findings Report</span>
+          </div>
+          <div class="sb-subitem" data-page="task-a-method" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+            <span data-en="Methodology" data-fa="متدولوژی و مستندات اجرا">Methodology</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task B -->
+      <div class="sb-group collapsed" data-group="task-b">
+        <div class="sb-group-hdr" onclick="toggleGroup('task-b')">
+          <svg class="sb-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+            fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+          <span class="sb-group-title" data-en="Task B Filesystem Extraction" data-fa="تسک B: استخراج سیستم‌فایل">Task B Filesystem Extraction</span>
+          <svg class="sb-chevron" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </div>
+        <div class="sb-submenu">
+          <div class="sb-subitem" data-page="task-b-def" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+            </svg>
+            <span data-en="Task Definition" data-fa="تعریف تسک">Task Definition</span>
+          </div>
+          <div class="sb-subitem" data-page="task-b" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span data-en="Findings Report" data-fa="گزارش فنی و یافته‌ها">Findings Report</span>
+          </div>
+          <div class="sb-subitem" data-page="task-b-method" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+            <span data-en="Methodology" data-fa="متدولوژی و مستندات اجرا">Methodology</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task C -->
+      <div class="sb-group collapsed" data-group="task-c">
+        <div class="sb-group-hdr" onclick="toggleGroup('task-c')">
+          <svg class="sb-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+            fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <polyline points="9 12 11 14 15 10" />
+          </svg>
+          <span class="sb-group-title" data-en="Task C Security Config" data-fa="تسک C: بررسی پیکربندی امنیتی">Task C Security Config</span>
+          <svg class="sb-chevron" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </div>
+        <div class="sb-submenu">
+          <div class="sb-subitem" data-page="task-c-def" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+            </svg>
+            <span data-en="Task Definition" data-fa="تعریف تسک">Task Definition</span>
+          </div>
+          <div class="sb-subitem" data-page="task-c" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span data-en="Findings Report" data-fa="گزارش فنی و یافته‌ها">Findings Report</span>
+          </div>
+          <div class="sb-subitem" data-page="task-c-method" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+            <span data-en="Methodology" data-fa="متدولوژی و مستندات اجرا">Methodology</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task D -->
+      <div class="sb-group collapsed" data-group="task-d">
+        <div class="sb-group-hdr" onclick="toggleGroup('task-d')">
+          <svg class="sb-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+            fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+          <span class="sb-group-title" data-en="Task D Reverse Engineering" data-fa="تسک D: مهندسی معکوس باینری">Task D Reverse Engineering</span>
+          <svg class="sb-chevron" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </div>
+        <div class="sb-submenu">
+          <div class="sb-subitem" data-page="task-d-def" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+            </svg>
+            <span data-en="Task Definition" data-fa="تعریف تسک">Task Definition</span>
+          </div>
+          <div class="sb-subitem" data-page="task-d" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span data-en="Findings Report" data-fa="گزارش فنی و یافته‌ها">Findings Report</span>
+          </div>
+          <div class="sb-subitem" data-page="task-d-method" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+            <span data-en="Methodology" data-fa="متدولوژی و مستندات اجرا">Methodology</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task E -->
+      <div class="sb-group collapsed" data-group="task-e">
+        <div class="sb-group-hdr" onclick="toggleGroup('task-e')">
+          <svg class="sb-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+            fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span class="sb-group-title" data-en="Task E Boot &amp; Update Security" data-fa="تسک E: امنیت زنجیره بوت و آپدیت">Task E Boot &amp; Update Security</span>
+          <svg class="sb-chevron" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </div>
+        <div class="sb-submenu">
+          <div class="sb-subitem" data-page="task-e-def" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+            </svg>
+            <span data-en="Task Definition" data-fa="تعریف تسک">Task Definition</span>
+          </div>
+          <div class="sb-subitem" data-page="task-e" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span data-en="Findings Report" data-fa="گزارش فنی و یافته‌ها">Findings Report</span>
+          </div>
+          <div class="sb-subitem" data-page="task-e-method" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+            <span data-en="Methodology" data-fa="متدولوژی و مستندات اجرا">Methodology</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task F -->
+      <div class="sb-group collapsed" data-group="task-f">
+        <div class="sb-group-hdr" onclick="toggleGroup('task-f')">
+          <svg class="sb-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+            fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span class="sb-group-title" data-en="Task F Vulnerability Assess" data-fa="تسک F: تحلیل و آزمون آسیب‌پذیری">Task F Vulnerability Assess</span>
+          <svg class="sb-chevron" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </div>
+        <div class="sb-submenu">
+          <div class="sb-subitem" data-page="task-f-def" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+            </svg>
+            <span data-en="Task Definition" data-fa="تعریف تسک">Task Definition</span>
+          </div>
+          <div class="sb-subitem" data-page="task-f" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span data-en="Findings Report" data-fa="گزارش فنی و یافته‌ها">Findings Report</span>
+          </div>
+          <div class="sb-subitem" data-page="task-f-method" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+            <span data-en="Methodology" data-fa="متدولوژی و مستندات اجرا">Methodology</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task G -->
+      <div class="sb-group collapsed" data-group="task-g">
+        <div class="sb-group-hdr" onclick="toggleGroup('task-g')">
+          <svg class="sb-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+            fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+          <span class="sb-group-title" data-en="Task G Dynamic Validation" data-fa="تسک G: اعتبارسنجی پویای زنده">Task G Dynamic Validation</span>
+          <svg class="sb-chevron" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </div>
+        <div class="sb-submenu">
+          <div class="sb-subitem" data-page="task-g-def" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+            </svg>
+            <span data-en="Task Definition" data-fa="تعریف تسک">Task Definition</span>
+          </div>
+          <div class="sb-subitem" data-page="task-g" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span data-en="Findings Report" data-fa="گزارش فنی و یافته‌ها">Findings Report</span>
+          </div>
+          <div class="sb-subitem" data-page="task-g-method" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+            <span data-en="Methodology" data-fa="متدولوژی و مستندات اجرا">Methodology</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deliverables Accordion -->
+      <div class="sb-section-hdr">
+        <span class="sb-section-title" data-en="Master Deliverables" data-fa="گزارش‌های نهایی">Master Deliverables</span>
+      </div>
+      <div class="sb-group collapsed" data-group="deliverables">
+        <div class="sb-group-hdr" onclick="toggleGroup('deliverables')">
+          <svg class="sb-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+            fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+          </svg>
+          <span class="sb-group-title" data-en="Final Deliverables" data-fa="مستندات و تحویل پروژه">Final Deliverables</span>
+          <svg class="sb-chevron" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </div>
+        <div class="sb-submenu">
+          <div class="sb-subitem" data-page="final-report" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+            <span data-en="Final Report (12 Sec)" data-fa="گزارش جامع نهایی (۱۲ بخش)">Final Report (12 Sec)</span>
+          </div>
+          <div class="sb-subitem" data-page="finding-register" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6" />
+              <line x1="8" y1="12" x2="21" y2="12" />
+              <line x1="8" y1="18" x2="21" y2="18" />
+              <line x1="3" y1="6" x2="3.01" y2="6" />
+              <line x1="3" y1="12" x2="3.01" y2="12" />
+              <line x1="3" y1="18" x2="3.01" y2="18" />
+            </svg>
+            <span data-en="Finding Register" data-fa="دفترچه ثبت آسیب‌پذیری‌ها">Finding Register</span>
+          </div>
+          <div class="sb-subitem" data-page="tooling-doc" onclick="nav(this)">
+            <svg class="sb-sub-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8"
+              fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+            </svg>
+            <span data-en="Tooling Documentation" data-fa="مستندات ابزارها و تجهیزات">Tooling Documentation</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div id="sb-foot">
+      <div class="sb-foot-item" onclick="toggleSidebarCollapse()" title="Toggle sidebar width">
+        <svg class="foot-icon-svg" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2"
+          fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span id="collapse-label" data-en="Collapse Sidebar" data-fa="جمع کردن نوار کناری">Collapse Sidebar</span>
+      </div>
+      <button id="reopen-btn" onclick="openFolder()" title="Change folder">
+        <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+        </svg>
+        <span data-en="Change Folder" data-fa="تغییر پوشه">Change Folder</span>
+      </button>
+    </div>
+  </aside>
+
+  <div id="resizer" title="برای تغییر اندازه نوار بکشید (دوبار کلیک برای بازنشانی)" data-title-en="Drag to resize sidebar (Double-click to reset)" data-title-fa="برای تغییر اندازه نوار بکشید (دوبار کلیک برای بازنشانی)"></div>
+
+  <div id="main">
+    <div id="topbar">
+      <span class="crumb active" id="bc">اعطای دسترسی به پوشه پروژه</span>
+      <span class="crumb-sep" id="spy-sep">›</span>
+      <span class="crumb" id="spy"></span>
+    </div>
+    <div id="scroll">
+      <div id="content">
+        <div class="loading">در حال اتصال به پوشه پروژه…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Log Viewer Modal Dialog -->
+  <div id="log-modal" class="log-modal-backdrop" onclick="closeLogModal(event)" dir="ltr">
+    <div class="log-modal-dialog" onclick="event.stopPropagation()" dir="ltr">
+      <div class="log-modal-header">
+        <div class="log-modal-title">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span id="log-modal-filename">logs/sample.log</span>
+
+        </div>
+        <div class="log-modal-actions">
+          <button class="log-modal-copy-btn" onclick="copyLogModalContent(this)" data-en="Copy Log" data-fa="کپی لاگ">کپی لاگ</button>
+          <button class="log-modal-close-btn" onclick="closeLogModal()" title="بستن (Esc)" data-title-en="Close (Esc)" data-title-fa="بستن (Esc)">✕</button>
+        </div>
+      </div>
+      <div class="log-modal-body">
+        <pre><code id="log-modal-content"></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Application Scripts -->
+  <script src=".viewer/js/pages.js?v=14"></script>
+  <script src=".viewer/js/logs.js?v=23"></script>
+  <script src=".viewer/js/storage.js?v=6"></script>
+  <script src=".viewer/js/parser.js?v=23"></script>
+  <script src=".viewer/js/router.js?v=10"></script>
+  <script src=".viewer/js/app.js?v=10"></script>
+
+</body>
+
+</html>

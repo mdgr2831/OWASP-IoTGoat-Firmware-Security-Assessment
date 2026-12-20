@@ -1,0 +1,8 @@
+=== Secure Boot & UEFI Artifacts Inspection Scan ===
+Command: find Task-B_Filesystem-Extraction/boot_fs/ -name '*.efi' -o -name 'shim*' -o -name 'MokManager*' -o -name 'grubx64*'
+Target Directory: Task-B_Filesystem-Extraction/boot_fs/
+--------------------------------------------------------------------------------
+Total Matches: 0 UEFI / Secure Boot artifacts found.
+Architecture: Legacy PC-BIOS (MBR / Stage 1 boot sector)
+Secure Boot Status: UNKNOWN (Hardware eFuses / TPM / Boot ROM status cannot be verified offline)
+================================================================================

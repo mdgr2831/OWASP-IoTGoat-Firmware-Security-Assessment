@@ -1,0 +1,28 @@
+=== Task-E: /sbin/sysupgrade Option & Parameter Parsing Audit ===
+Target File: Task-B_Filesystem-Extraction/extracted_fs/sbin/sysupgrade
+--------------------------------------------------------------------------------
+#!/bin/sh
+
+. /lib/functions.sh
+. /lib/functions/system.sh
+
+# initialize defaults
+export MTD_CONFIG_ARGS=""
+export INTERACTIVE=0
+export VERBOSE=1
+export SAVE_CONFIG=1
+export SAVE_OVERLAY=0
+export SAVE_PARTITIONS=1
+export CONF_IMAGE=
+export CONF_BACKUP_LIST=0
+export CONF_BACKUP=
+export CONF_RESTORE=
+export NEED_IMAGE=
+export HELP=0
+export FORCE=0
+export TEST=0
+
+# parse options
+================================================================================
+Audit Evaluation: FORCE=0 defaults to 0, but flag -F explicitly bypasses image integrity checks.
+

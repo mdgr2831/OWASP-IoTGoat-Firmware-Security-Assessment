@@ -1,0 +1,3 @@
+# Python dependencies for static analysis & binary disassembly scripts
+matplotlib>=3.8
+capstone>=5.0

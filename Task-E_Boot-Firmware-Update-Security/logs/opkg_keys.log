@@ -1,0 +1,19 @@
+=== OPKG Installed Cryptographic Verification Keys Audit ===
+Target Directory: Task-B_Filesystem-Extraction/extracted_fs/etc/opkg/keys/
+--------------------------------------------------------------------------------
+total 44
+drwxrwxrwx 1 root root 4096 Jan 30  2019 .
+drwxrwxrwx 1 root root 4096 Jan 30  2019 ..
+-rwxrwxrwx 1 root root   87 Jan 30  2019 1035ac73cc4e59e3
+-rwxrwxrwx 1 root root   98 Jan 30  2019 5151f69420c3f508
+-rwxrwxrwx 1 root root   99 Jan 30  2019 72a57f2191b211e0
+-rwxrwxrwx 1 root root   96 Jan 30  2019 792d9d9b39f180dc
+-rwxrwxrwx 1 root root  106 Jan 30  2019 9ef4694208102c43
+-rwxrwxrwx 1 root root   95 Jan 30  2019 b26f36ae0f4106d
+-rwxrwxrwx 1 root root  110 Jan 30  2019 b5043e70f9a75cde
+-rwxrwxrwx 1 root root   99 Jan 30  2019 c10b9afab19ee428
+-rwxrwxrwx 1 root root   78 Jan 30  2019 d040c0f56e2ba6c6
+-rwxrwxrwx 1 root root   91 Jan 30  2019 dace9d4df16896bf
+-rwxrwxrwx 1 root root   95 Jan 30  2019 dd6de0d06bbd3d85
+================================================================================
+Total Trusted Public Keys: 11 active usign Ed25519 public keys installed.

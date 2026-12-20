@@ -1,0 +1,10 @@
+Disk Sources/IoTGoat-x86.raw: 272.5 MiB, 285736960 bytes, 558080 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x02b9c201
+
+Device                   Boot Start    End Sectors  Size Id Type
+Sources/IoTGoat-x86.raw1 *      512  33279   32768   16M 83 Linux
+Sources/IoTGoat-x86.raw2      33792 558079  524288  256M 83 Linux

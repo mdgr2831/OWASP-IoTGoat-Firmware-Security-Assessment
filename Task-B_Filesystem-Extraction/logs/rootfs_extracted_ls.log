@@ -1,0 +1,20 @@
+total 4
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 .
+drwxrwxrwx 1 mohammad mohammad 4096 Nov  4 18:32 ..
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 bin
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 dev
+-rwxrwxrwx 1 mohammad mohammad  797 Jan 30  2019 dnsmasq_setup.sh
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 etc
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 lib
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 mnt
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 overlay
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 proc
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 rom
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 root
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 sbin
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 sys
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 tmp
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 usr
+lrwxrwxrwx 1 mohammad mohammad    3 Jan 30  2019 var -> tmp
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 www
+

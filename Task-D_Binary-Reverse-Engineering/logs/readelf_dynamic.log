@@ -1,0 +1,9 @@
+=== Task-D: Shared Library Dependencies (Dynamic Section) ===
+Target File: Task-B_Filesystem-Extraction/extracted_fs/usr/bin/shellback
+Command: readelf -d Task-B_Filesystem-Extraction/extracted_fs/usr/bin/shellback | grep NEEDED
+--------------------------------------------------------------------------------
+ 0x00000001 (NEEDED)                     Shared library: [libgcc_s.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+================================================================================
+Audit Evaluation: Dynamic dependencies confirmed: libc.so (musl) and libgcc_s.so.1.
+

@@ -1,0 +1,35 @@
+7-Zip 25.01 (x64) : Copyright (c) 1999-2025 Igor Pavlov : 2025-08-03
+ 64-bit locale=en_US.UTF-8 Threads:12 OPEN_MAX:10240, ASM
+
+Scanning the drive for archives:
+1 file, 3482112 bytes (3401 KiB)
+
+Extracting archive: Sources/rootfs.squashfs
+
+WARNINGS:
+There are data after the end of archive
+
+--
+Path = Sources/rootfs.squashfs
+Type = SquashFS
+WARNINGS:
+There are data after the end of archive
+Physical Size = 3481630
+Tail Size = 482
+Headers Size = 25564
+File System = SquashFS 4.0
+Method = XZ
+Cluster Size = 262144
+Big-endian = -
+Created = 2019-01-30 15:51:02
+Characteristics = DUPLICATES_REMOVED EXPORTABLE NO_XATTRS COMPRESSOR_OPTIONS
+Code Page = UTF-8
+
+
+Sub items Errors: 96
+
+Archives with Errors: 1
+
+Warnings: 1
+
+Sub items Errors: 96

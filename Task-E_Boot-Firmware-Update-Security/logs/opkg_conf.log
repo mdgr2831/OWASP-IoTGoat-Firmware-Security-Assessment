@@ -1,0 +1,11 @@
+=== OPKG Package Manager Configuration Audit ===
+Target File: Task-B_Filesystem-Extraction/extracted_fs/etc/opkg.conf
+--------------------------------------------------------------------------------
+dest root /
+dest ram /tmp
+lists_dir ext /var/opkg-lists
+option overlay_root /overlay
+option check_signature
+================================================================================
+Evaluation: Package signature enforcement is enabled (option check_signature).
+

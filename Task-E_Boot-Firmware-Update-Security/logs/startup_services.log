@@ -1,0 +1,29 @@
+total 0
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 .
+drwxrwxrwx 1 mohammad mohammad 4096 Jan 30  2019 ..
+lrwxrwxrwx 1 mohammad mohammad   21 Jan 30  2019 K10gpio_switch -> ../init.d/gpio_switch
+lrwxrwxrwx 1 mohammad mohammad   19 Jan 30  2019 K15miniupnpd -> ../init.d/miniupnpd
+lrwxrwxrwx 1 mohammad mohammad   18 Jan 30  2019 K50dropbear -> ../init.d/dropbear
+lrwxrwxrwx 1 mohammad mohammad   17 Jan 30  2019 K90network -> ../init.d/network
+lrwxrwxrwx 1 mohammad mohammad   20 Jan 30  2019 K90sysfixtime -> ../init.d/sysfixtime
+lrwxrwxrwx 1 mohammad mohammad   14 Jan 30  2019 K98boot -> ../init.d/boot
+lrwxrwxrwx 1 mohammad mohammad   16 Jan 30  2019 K99umount -> ../init.d/umount
+lrwxrwxrwx 1 mohammad mohammad   20 Jan 30  2019 S00sysfixtime -> ../init.d/sysfixtime
+lrwxrwxrwx 1 mohammad mohammad   14 Jan 30  2019 S10boot -> ../init.d/boot
+lrwxrwxrwx 1 mohammad mohammad   16 Jan 30  2019 S10system -> ../init.d/system
+lrwxrwxrwx 1 mohammad mohammad   16 Jan 30  2019 S11sysctl -> ../init.d/sysctl
+lrwxrwxrwx 1 mohammad mohammad   14 Jan 30  2019 S12rpcd -> ../init.d/rpcd
+lrwxrwxrwx 1 mohammad mohammad   18 Jan 30  2019 S19dropbear -> ../init.d/dropbear
+lrwxrwxrwx 1 mohammad mohammad   18 Jan 30  2019 S19firewall -> ../init.d/firewall
+lrwxrwxrwx 1 mohammad mohammad   17 Jan 30  2019 S20network -> ../init.d/network
+lrwxrwxrwx 1 mohammad mohammad   14 Jan 30  2019 S50cron -> ../init.d/cron
+lrwxrwxrwx 1 mohammad mohammad   16 Jan 30  2019 S50uhttpd -> ../init.d/uhttpd
+lrwxrwxrwx 1 mohammad mohammad   17 Jan 30  2019 S60dnsmasq -> ../init.d/dnsmasq
+lrwxrwxrwx 1 mohammad mohammad   18 Jan 30  2019 S80ucitrack -> ../init.d/ucitrack
+lrwxrwxrwx 1 mohammad mohammad   21 Jan 30  2019 S94gpio_switch -> ../init.d/gpio_switch
+lrwxrwxrwx 1 mohammad mohammad   19 Jan 30  2019 S94miniupnpd -> ../init.d/miniupnpd
+lrwxrwxrwx 1 mohammad mohammad   14 Jan 30  2019 S95done -> ../init.d/done
+lrwxrwxrwx 1 mohammad mohammad   19 Jan 30  2019 S95shellback -> ../init.d/shellback
+lrwxrwxrwx 1 mohammad mohammad   13 Jan 30  2019 S96led -> ../init.d/led
+lrwxrwxrwx 1 mohammad mohammad   17 Jan 30  2019 S98sysntpd -> ../init.d/sysntpd
+lrwxrwxrwx 1 mohammad mohammad   22 Jan 30  2019 S99urandom_seed -> ../init.d/urandom_seed

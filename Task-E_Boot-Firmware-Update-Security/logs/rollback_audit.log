@@ -1,0 +1,14 @@
+=== Anti-Rollback & Version Downgrade Audit ===
+Target Files:
+  - Task-B_Filesystem-Extraction/extracted_fs/sbin/sysupgrade
+  - Task-B_Filesystem-Extraction/extracted_fs/lib/upgrade/fwtool.sh
+  - Task-B_Filesystem-Extraction/extracted_fs/lib/upgrade/platform.sh
+  - Task-B_Filesystem-Extraction/extracted_fs/lib/upgrade/common.sh
+Filter Regex: (version|rollback|anti_rollback|monotonic|counter)
+--------------------------------------------------------------------------------
+Matches in update routines: 0 anti-rollback enforcement checks found.
+Image Check Logic:
+  - fwtool.sh: Validates JSON 'supported_devices' only; bypassable via sysupgrade -F
+  - platform.sh: Validates MBR magic bytes (eb48|eb63) and partition table diff
+Anti-Rollback Protection Status: VULNERABLE (Arbitrary older/vulnerable firmware can be flashed)
+================================================================================

@@ -1,0 +1,7 @@
+=== SUID / SGID Binary Scan Execution ===
+Target: Task-B_Filesystem-Extraction/extracted_fs/
+Filter: -perm -4000 -o -perm -2000
+
+Command: find "Task-B_Filesystem-Extraction/extracted_fs/" -perm -4000 -o -perm -2000 2>/dev/null
+[+] Scan completed: 0 SUID/SGID binaries found. (Root filesystem does not contain setuid or setgid executables)
+

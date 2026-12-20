@@ -1,0 +1,19 @@
+=== Test Environment Isolation Verification (MAC Correlation) ===
+Objective: Prove the live target was reached only over the VMware host-only network.
+
+[1] Guest interface state (ip addr on IoTGoat):
+2: eth0:   link/ether 00:0c:29:dd:24:94  master br-lan
+3: br-lan: inet 192.168.116.129/24 brd 192.168.116.255 scope global
+           link/ether 00:0c:29:dd:24:94
+
+[2] Hypervisor adapter definitions (Sources/IoTGoat-x86.vmx):
+ethernet0.connectionType = "nat"        ethernet0.generatedAddress = "00:0c:29:dd:24:8a"  pciSlotNumber = "-1"
+ethernet1.connectionType = "hostonly"   ethernet1.generatedAddress = "00:0c:29:dd:24:94"  pciSlotNumber = "33"
+
+[3] Correlation:
+Target MAC 00:0c:29:dd:24:94  ==  ethernet1  ==  host-only adapter (VMnet1)
+NAT adapter (ethernet0, ...24:8a) not present/active in guest (slot -1).
+
+Conclusion: 192.168.116.129 is on the host-only segment (192.168.116.0/24).
+No NAT/bridged egress path. Isolated lab requirement satisfied.
+

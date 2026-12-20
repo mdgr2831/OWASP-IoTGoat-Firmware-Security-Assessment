@@ -1,0 +1,2 @@
+-rwxrwxrwx root/root             12288 2019-01-30 15:51 squashfs-root/usr/lib/lua/luci/controller/iotgoat/sensordata.db
+[Canonical SquashFS metadata via unsquashfs -ll Sources/rootfs.squashfs]

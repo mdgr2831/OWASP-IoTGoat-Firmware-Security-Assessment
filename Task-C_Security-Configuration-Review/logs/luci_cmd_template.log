@@ -1,0 +1,9 @@
+<%+header%>
+<h2><%:Command Injection%></h2>
+<br />
+<form action="<%=controller%>/admin/iotgoat/webcmd" method="post">
+<input type="text" name="cmd" />
+<input type="submit" value="Execute" />
+</form>
+<%+footer%>
+

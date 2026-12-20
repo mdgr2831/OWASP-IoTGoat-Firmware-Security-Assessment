@@ -1,0 +1,20 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2006-2014 OpenWrt.org
+
+START=94
+STOP=15
+
+USE_PROCD=1
+PROG=/usr/sbin/miniupnpd
+
+config_file=""
+
+upnpd_get_port() {
+	local var="$1"
+	local val="$2"
+	local def="$3"
+	local iface="$4"
+
+	config_get "$var" "$iface" "$val" "$def"
+}
+

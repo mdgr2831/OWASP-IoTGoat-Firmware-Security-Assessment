@@ -1,0 +1,228 @@
+:root {
+  --bg: #0d1117;
+  --bg2: #161b22;
+  --bg3: #21262d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  --red: #f85149;
+  --green: #3fb950;
+  --orange: #ffa657;
+  --sw: 290px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+  display: flex;
+  overflow: hidden;
+}
+
+[dir="rtl"] body,
+[dir="rtl"] button,
+[dir="rtl"] input,
+[dir="rtl"] .open-prompt,
+[dir="rtl"] #topbar,
+[dir="rtl"] #bc {
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+}
+
+body.resizing-active, body.resizing-active * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+/* ── RESIZER ── */
+#resizer {
+  width: 5px;
+  background: transparent;
+  cursor: col-resize;
+  flex-shrink: 0;
+  transition: background 0.15s;
+  z-index: 10;
+  position: relative;
+}
+#resizer:hover, #resizer.resizing {
+  background: var(--accent);
+}
+
+/* ── MAIN LAYOUT ── */
+#main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#topbar {
+  height: 48px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  gap: 8px;
+  flex-shrink: 0;
+  background: var(--bg);
+}
+
+.crumb {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.crumb.active {
+  color: var(--text);
+  font-weight: 500;
+}
+.crumb-sep {
+  color: var(--border);
+}
+
+/* Scroll-spy section indicator */
+#spy-sep, #spy {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  flex-shrink: 1;
+  min-width: 0;
+}
+#spy-sep.active, #spy.active {
+  opacity: 1;
+}
+#spy {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar-btn {
+  display: none !important;
+}
+body.sb-collapsed .topbar-btn {
+  display: none !important;
+}
+
+#scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+#content {
+  max-width: 1200px;
+  padding: 36px 48px 80px;
+}
+
+/* ── LOCKED STATE (before folder access) ── */
+body.locked #sb-body {
+  opacity: 0.35;
+  pointer-events: none;
+  cursor: not-allowed;
+  user-select: none;
+}
+body.locked #sb-foot {
+  display: none;
+}
+
+/* ── OPEN PROMPT ── */
+.open-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding-top: 24px;
+}
+.open-prompt h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+.open-prompt p {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 480px;
+}
+.open-btn {
+  background: var(--accent);
+  color: #0d1117;
+  font-weight: 700;
+  font-size: 14px;
+  border: none;
+  padding: 11px 26px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.open-btn:hover {
+  opacity: 0.85;
+}
+.open-note {
+  font-size: 12px;
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+/* ── LOADING / ERROR ── */
+.loading {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 40px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.loading::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.err-box {
+  background: rgba(248, 81, 73, 0.08);
+  border: 1px solid rgba(248, 81, 73, 0.3);
+  border-radius: 8px;
+  padding: 18px 22px;
+  color: var(--red);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── SCROLLBARS ── */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #586069;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+

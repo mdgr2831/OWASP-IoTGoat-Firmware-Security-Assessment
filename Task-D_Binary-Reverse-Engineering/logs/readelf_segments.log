@@ -1,0 +1,21 @@
+=== Task-D: Program Headers and Memory Segments Audit ===
+Target File: Task-B_Filesystem-Extraction/extracted_fs/usr/bin/shellback
+Command: readelf -l Task-B_Filesystem-Extraction/extracted_fs/usr/bin/shellback | head -n 18
+--------------------------------------------------------------------------------
+Elf file type is EXEC (Executable file)
+Entry point 0x80485ec
+There are 8 program headers, starting at offset 52
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  PHDR           0x000034 0x08048034 0x08048034 0x00100 0x00100 R   0x4
+  INTERP         0x000134 0x08048134 0x08048134 0x00018 0x00018 R   0x1
+      [Requesting program interpreter: /lib/ld-musl-i386.so.1]
+  LOAD           0x000000 0x08048000 0x08048000 0x007a0 0x007a0 R E 0x1000
+  LOAD           0x0007a0 0x080497a0 0x080497a0 0x00874 0x00880 RW  0x1000
+  DYNAMIC        0x000ef0 0x08049ef0 0x08049ef0 0x00108 0x00108 RW  0x4
+  NOTE           0x00014c 0x0804814c 0x0804814c 0x00044 0x00044 R   0x4
+  GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0x10
+================================================================================
+Audit Evaluation: Standard R/E text and RW data segment layout. GNU_STACK shows RW (Non-executable stack).
+

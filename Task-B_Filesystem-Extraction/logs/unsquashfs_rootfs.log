@@ -1,0 +1,16 @@
+Found a valid SQUASHFS 4:0 superblock on Sources/rootfs.squashfs.
+Creation or last append time Wed Jan 30 15:51:02 2019
+Filesystem size 3481630 bytes (3400.03 Kbytes / 3.32 Mbytes)
+Compression xz
+Block size 262144
+Filesystem is exportable via NFS
+Inodes are compressed
+Data is compressed
+Uids/Gids (Id table) are compressed
+Fragments are compressed
+Always-use-fragments option is not specified
+Xattrs are not stored
+Duplicates are removed
+Number of fragments 31
+Number of inodes 1352
+Number of ids 1
